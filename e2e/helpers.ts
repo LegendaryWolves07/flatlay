@@ -3,7 +3,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 export const photo = (name: string) => `e2e/fixtures/${name}`;
 
 export async function open(page: Page) {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('button', { name: 'Blue jeans' })).toBeVisible();
 }
 export const tab = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name }).click();
