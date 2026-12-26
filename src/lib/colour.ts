@@ -13,7 +13,7 @@ export function classify(r: number, g: number, b: number): Exclude<Colour, 'mult
   }
   if (v < 0.17 || (v < 0.27 && s < 0.3)) return 'black';
   const warm = h >= 12 && h < 65;
-  if (s < 0.1 || (s < 0.16 && !warm)) return v > 0.8 ? 'white' : v < 0.27 ? 'black' : 'grey';
+  if (s < 0.1 || (s < 0.16 && !warm)) return v > 0.71 ? 'white' : v < 0.27 ? 'black' : 'grey';
   if (warm && s < 0.42 && v > 0.62) return s < 0.13 && v > 0.8 ? 'white' : 'beige';
   if (h >= 10 && h < 48 && v < 0.62) return s < 0.16 ? 'grey' : 'brown';
   if (h < 12 || h >= 345) return s < 0.5 && v > 0.7 ? 'pink' : 'red';

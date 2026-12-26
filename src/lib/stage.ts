@@ -59,13 +59,29 @@ export function placeItem(item: Item, already = 0): Piece {
 /** Lay a set of garments out from scratch. */
 export function autoLayout(items: Item[]): Piece[] {
   const seen = new Map<Category, number>();
-  return [...items]
+  const pieces = [...items]
     .sort((a, b) => BOXES[a.category].z - BOXES[b.category].z)
     .map((item) => {
       const n = seen.get(item.category) ?? 0;
       seen.set(item.category, n + 1);
       return placeItem(item, n);
     });
+  if (seen.get('top') === 1 && seen.get('bottom') === 1) joinAtWaist(pieces, items);
+  return pieces;
+}
+
+/** Let the top just overlap the bottom, whatever their lengths, and centre the pair. */
+function joinAtWaist(pieces: Piece[], items: Item[]) {
+  const find = (c: Category) => {
+    const item = items.find((i) => i.category === c)!;
+    const piece = pieces.find((p) => p.itemId === item.id)!;
+    return { piece, h: piece.w * aspectOf(item) };
+  };
+  const top = find('top'), bottom = find('bottom');
+  const overlap = Math.min(0.05, top.h * 0.2);
+  const start = Math.max(0, (STAGE_H - (top.h + bottom.h - overlap)) / 2);
+  top.piece.cy = start + top.h / 2;
+  bottom.piece.cy = start + top.h - overlap + bottom.h / 2;
 }
 
 /** Put a different garment in a piece's place, keeping its position and overall size. */

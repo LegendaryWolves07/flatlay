@@ -39,6 +39,15 @@ export function cleanMask(mask: Float32Array, w: number, h: number): Float32Arra
   for (let i = 0; i < out.length; i++) {
     if (solid.label[i] && solid.sizes[solid.label[i]] < biggest * 0.04) out[i] = 0;
   }
+  // Close narrow breaks where the model was unsure, such as pale stripes that reach the edge.
+  const near = (src: Float32Array, r: number, want: (v: number) => boolean) => {
+    const flag = Float32Array.from(src, (v) => (want(v) ? 1 : 0));
+    return boxBlur(flag, w, h, r);
+  };
+  const grown = near(out, 5, (v) => v >= 0.35).map((v) => (v > 0 ? 1 : 0));
+  const closed = near(grown, 5, (v) => v === 0);
+  for (let i = 0; i < out.length; i++) if (closed[i] < 1e-6 && out[i] > 0.06) out[i] = 1;
+
   const gaps = regions(w, h, (i) => out[i] < 0.6);
   const sum = new Float64Array(gaps.sizes.length);
   for (let i = 0; i < out.length; i++) sum[gaps.label[i]] += out[i];

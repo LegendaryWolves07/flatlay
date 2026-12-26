@@ -75,16 +75,21 @@ async function picture(c: HTMLCanvasElement, type: 'image/png' | 'image/jpeg'): 
   return { size: { w: c.width, h: c.height }, full: await toBlob(c, type, 0.86), thumb: await toBlob(scaled(c, THUMB_SIDE), type, 0.82) };
 }
 
+const loadOnce = (url: string) =>
+  new Promise<HTMLImageElement>((ok, no) => {
+    const img = new Image();
+    img.onload = () => (img.naturalWidth ? ok(img) : no(new Error('Empty picture')));
+    img.onerror = () => no(new Error('Not a readable picture'));
+    img.src = url;
+  });
+
+/** Uses the load event because Safari's img.decode() sometimes fails on good pictures. */
 export async function decode(file: Blob): Promise<HTMLImageElement> {
   const url = URL.createObjectURL(file);
   try {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-    if (!img.naturalWidth) throw new Error('empty');
-    return img;
+    return await loadOnce(url).catch(() => loadOnce(url));
   } finally {
-    // The decoded picture stays usable after the address is released.
+    // The picture stays usable after the address is released.
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
 }

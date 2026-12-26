@@ -85,4 +85,4 @@ export function groupItems(items: Item[], key: SortKey): { label: string; items:
 }
 
 export const displayName = (i: Item): string =>
-  i.name.trim() || `${i.colour === 'multi' ? 'Multicolour' : colourInfo(i.colour).label} ${categoryInfo(i.category).one.toLowerCase()}`;
+  i.name.trim() || `${i.colour === 'multi' ? 'Multicolour' : colourInfo(i.colour).label} ${(i.category === 'layer' ? 'layer' : categoryInfo(i.category).one.toLowerCase())}`;
