@@ -20,6 +20,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Installed on iPhone, the system blurs a band just below the status bar. Keep titles clear of it. */
+@media (display-mode: standalone) and (max-width: 859px) {
+  :root { --safe-t: calc(env(safe-area-inset-top, 0px) + 18px); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; overscroll-behavior-y: none; }
 h1, h2, h3, p, fieldset, legend { margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -181,6 +186,7 @@ span.title-btn { line-height: 44px; }
 .shuffle .page-head { padding: 0 16px; margin-bottom: 10px; gap: 10px; }
 .shuffle .segments { grid-auto-columns: auto; grid-template-columns: 2fr 3fr; }
 .shuffle .empty { padding: 0 16px; }
+.shuffle .panel { padding-bottom: 12px; }
 
 /* ---------- Outfits ---------- */
 

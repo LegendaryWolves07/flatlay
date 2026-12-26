@@ -53,7 +53,7 @@ export function WardrobePage() {
 
       {hint && (
         <aside className="note">
-          <p><strong>Install before adding clothes.</strong> Tap Share, then Add to Home Screen, and open Flatlay from there. Clothes added in Safari don’t carry over.</p>
+          <p><strong>Install before adding clothes.</strong> In Safari’s menu, tap Share, then Add to Home Screen (it may be under View More). Clothes added in Safari don’t carry over.</p>
           <button className="icon-btn" aria-label="Dismiss" onClick={() => { localStorage.setItem('hint-seen', '1'); setHint(false); }}><Icon.No /></button>
         </aside>
       )}

@@ -89,7 +89,7 @@ export function BackupPage() {
         <h2>Import</h2>
         <p>Open a backup file. It replaces what’s on this device, and you’ll be asked to confirm first.</p>
         <button className="btn" disabled={!!busy} onClick={() => input.current!.click()}>{busy === 'import' ? 'Checking file' : 'Choose a backup file'}</button>
-        <input ref={input} data-testid="import" type="file" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void restore(f); }} />
+        <input ref={input} data-testid="import" type="file" accept=".zip,application/zip" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void restore(f); }} />
       </section>
       {error && <p className="problem" role="alert">{error}</p>}
       {samples > 0 && (
@@ -102,7 +102,7 @@ export function BackupPage() {
       {!isInstalled() && (
         <section>
           <h2>Install</h2>
-          <p>{isIOS() ? 'In Safari, tap Share, then Add to Home Screen. Do this before adding clothes, because the installed app keeps its own wardrobe.' : 'On a Mac, choose File, then Add to Dock in Safari, or Install in Chrome’s address bar.'}</p>
+          <p>{isIOS() ? 'In Safari’s menu, tap Share, then Add to Home Screen (it may be under View More). Do this before adding clothes, because the installed app keeps its own wardrobe.' : 'On a Mac, choose File, then Add to Dock in Safari, or Install in Chrome’s address bar.'}</p>
         </section>
       )}
       <p className="fine">Everything is stored on this device{used ? `, using ${megabytes(used)}` : ''}. Nothing is uploaded. Deleting the app deletes your wardrobe, so export a backup first.</p>
